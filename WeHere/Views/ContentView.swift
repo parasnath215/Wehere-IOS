@@ -121,20 +121,6 @@ struct CustomTabBar: View {
 }
 
 // MARK: - Placeholder Views (To be expanded in future steps)
-struct DiscoveryView: View {
-    var body: some View {
-        VStack(spacing: 12) {
-            Text("The Connection")
-                .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                .foregroundColor(Color.weHereTheme.textPrimary)
-            Text("Connecting Minds, Healing Together.")
-                .font(.system(.subheadline, design: .rounded))
-                .foregroundColor(Color.weHereTheme.textSecondary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.weHereTheme.background)
-    }
-}
 
 struct MessagesView: View {
     var body: some View {
