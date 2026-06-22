@@ -1,0 +1,41 @@
+name: Build iOS Simulator App
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-13
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install XcodeGen
+      run: brew install xcodegen
+
+    - name: Generate Xcode Project
+      run: xcodegen generate
+
+    - name: Build for Simulator
+      run: |
+        xcodebuild -project WeHere.xcodeproj \
+                   -scheme WeHere \
+                   -sdk iphonesimulator \
+                   -configuration Debug \
+                   -derivedDataPath build \
+                   clean build
+
+    - name: Zip Build Artifact
+      run: |
+        cd build/Build/Products/Debug-iphonesimulator
+        zip -r WeHere-Simulator.zip WeHere.app
+
+    - name: Upload Build Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: WeHere-Simulator
+        path: build/Build/Products/Debug-iphonesimulator/WeHere-Simulator.zip
