@@ -1,0 +1,109 @@
+================================================================================
+WEHERE - IOS APP STRUCTURE & VIEW DESCRIPTION DOCUMENT
+================================================================================
+
+This document details the layout, design language, UX mechanics, and file purposes 
+for the WeHere iOS application frontend.
+
+--------------------------------------------------------------------------------
+1. ENTRY POINT: WeHereApp.swift
+--------------------------------------------------------------------------------
+- Location: WeHere/WeHereApp.swift
+- Purpose: The main entry point for the iOS application. 
+- Core Logic: Initializes the SwiftUI Scene and mounts ContentView as the root 
+  view of the app window.
+
+--------------------------------------------------------------------------------
+2. DESIGN SYSTEM & ACCESSIBILITY: ColorExtension.swift
+--------------------------------------------------------------------------------
+- Location: WeHere/Theme/ColorExtension.swift
+- Purpose: Establishes a warm, calming, non-stimulating color system. All color 
+  choices are optimized to avoid emotional friction and meet WCAG contrast guidelines.
+- Color Properties:
+  * background: Warm Off-White/Cream (#FDFBF7) in light mode to reduce eye strain, 
+    and a Deep Soothing Navy Blue (#0D141F) in dark mode. (No pure black/white).
+  * cardBackground: A slightly elevated paper-white/dark-navy tone for UI containers.
+  * primary: Soft Sky Blue (#4A90E2) for buttons and active navigations.
+  * sageGreen: Natural, positive green (#8CBA8C) representing growth, used for 
+    matches, connections, and comforting statuses.
+  * warmPeach: A soft orange/peach tone (#F2C5A6) for trigger warnings or gentle tips.
+  * textPrimary / textSecondary: Off-black and dark-gray values to keep text sharp 
+    but soft.
+
+--------------------------------------------------------------------------------
+3. MAIN NAVIGATION CONTROLLER: ContentView.swift
+--------------------------------------------------------------------------------
+- Location: WeHere/Views/ContentView.swift
+- Purpose: The central controller that manages core app state and page routing.
+- Key Mechanics:
+  * Onboarding State Guard: Checks if the user is a first-time visitor using 
+    @AppStorage("hasCompletedOnboarding"). If false, it locks the app to the 
+    OnboardingView.
+  * Custom Tab Bar: Replaces the iOS system tab bar with a custom, floating bar. 
+    It features a generous 35pt rounded corner profile and responds with soft, 
+    calming haptic taps when switching tabs.
+  * Tab Architecture: Contains three core sanctuaries:
+    1. Connecting (DiscoveryView)
+    2. Safe Room (MessagesView - Chat Engine)
+    3. Sanctuary (ProfileView - Mood settings & Emergency Help)
+
+--------------------------------------------------------------------------------
+4. SAFE ENTRY & MISSIONS: OnboardingView.swift
+--------------------------------------------------------------------------------
+- Location: WeHere/Views/OnboardingView.swift
+- Purpose: Welcomes the user, explains the peer-to-peer concept, and collects 
+  preliminary preferences securely.
+- User Flow Steps:
+  1. Splash State: Fades in with a breathing animation focusing on a simple heart.
+  2. Mission Carousel: Swipeable paginated cards highlighting three statements:
+     "You’re Not Alone", "Real Conversations", and "Safe & Anonymous".
+  3. Vulnerability Grid: A selection screen presenting topics the user is comfortable 
+     sharing (Anxiety, Burnout, Grief, Loneliness, etc.). Selecting a topic paints 
+     the pill Sage Green with a subtle haptic feedback tick.
+  4. Intent Check: Multiple choice selection of what the user is looking for 
+     (e.g., Just Listening, Seeking Advice, Venting, or Mutual Support). 
+     Once selected, the user unlocks the "Enter Sanctuary" action, writing to 
+     app state to dismiss the onboarding forever.
+
+--------------------------------------------------------------------------------
+5. CONNECTING ENGINE: DiscoveryView.swift
+--------------------------------------------------------------------------------
+- Location: WeHere/Views/DiscoveryView.swift
+- Purpose: The peer matching interface that allows users to find support buddies.
+- Core UX Philosophy: Replaces photos and superficial metrics with written stories.
+- Features:
+  * Serene Avatars: Eliminates physical bias/identity leaks by assigning pre-designed 
+    symbols (leaves, wind, stars) on pastel backgrounds.
+  * Trigger Warnings: Automatically blurs the story text if the story touches on 
+    sensitive topics (like Loss/Grief). The user must tap "Read Story" to unblur.
+  * Interaction Actions:
+    - "Next Story" (Pass): Soft arrow, representing looking at another perspective.
+    - "Connect" (Match): Active hand-raise handshake icon using sage green.
+  * Doom-scrolling Prevention ("Take a Breath"): Pauses browsing after 3 actions. 
+    Forces the user into a full-screen guided breathing exercise (4s Inhale, 
+    4s Hold, 4s Exhale) before allowing them to resume connecting.
+
+--------------------------------------------------------------------------------
+6. CHAT INTERFACE: MessagesView (To Be Expanded)
+--------------------------------------------------------------------------------
+- Location: Handled inside ContentView placeholder (planned for its own file)
+- Purpose: The messaging safe space for connected users.
+- Planned Safe Room Features:
+  * Conversation Starters: Overcomes awkward silences by placing gentle icebreakers 
+    at the top of empty chat windows.
+  * Report/Block Controls: Prominent but non-hostile safety buttons inside the 
+    toolbar for instant boundary setting.
+  * frictionless Unmatching: A simple unmatch option that cleanly disconnects 
+    both parties without sending aggressive notifications.
+
+--------------------------------------------------------------------------------
+7. PERSONAL SHELTER: ProfileView (To Be Expanded)
+--------------------------------------------------------------------------------
+- Location: Handled inside ContentView placeholder (planned for its own file)
+- Purpose: The user's settings profile.
+- Planned Sanctuary Features:
+  * Mood/Status Tracker: Quick status updating (e.g. "Feeling overwhelmed today").
+  * Strictly Anonymous Toggle: Enforces strict data masking.
+  * Professional Resources Button: A highlighted button to access instant, 
+    confidential crisis support lines and mental health hotlines.
+================================================================================
